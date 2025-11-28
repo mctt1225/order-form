@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>유기농 감귤 주문하기</title>
+<script src="https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
+</head>
+<body>
+
+<h2>유기농 감귤 주문서</h2>
+
+<form id="orderForm">
+
+  <h3>구매자 정보</h3>
+
+  <label>구매자 성명:</label><br>
+  <input type="text" id="buyerName" required><br><br>
+
+  <label>구매자 전화번호:</label><br>
+  <input type="text" id="buyerPhone" placeholder="010-1234-5678" required><br><br>
+
+  <label>구매 수량(kg):</label><br>
+  <input type="number" id="quantity" min="1" required><br><br>
+
+  <h3>배송지 정보</h3>
+
+  <label>우편번호:</label><br>
+  <input type="text" id="postcode" placeholder="우편번호" readonly>
+  <button type="button" onclick="findPostcode()">우편번호 검색</button><br><br>
+
+  <label>주소:</label><br>
+  <input type="text" id="address" placeholder="기본 주소" readonly><br><br>
+
+  <label>상세 주소:</label><br>
+  <input type="text" id="detailAddress" placeholder="상세 주소 입력" required><br><br>
+
+  <button type="submit">주문 완료</button>
+
+</form>
+
+<script>
+function findPostcode() {
+    new daum.Postcode({
+        oncomplete: function(data) {
+            document.getElementById('postcode').value = data.zonecode;
+            document.getElementById('address').value = data.address;
+        }
+    }).open();
+}
+</script>
+
+</body>
+</html>
